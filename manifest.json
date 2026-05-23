@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "PDF to Xero PO Filler",
+  "version": "0.8.0",
+  "description": "Fill Xero purchase order line items from clipboard data extracted by the PDF Purchase Order app. Uses real keyboard simulation via Chrome's debugger API for 100% reliability.",
+  "permissions": ["clipboardRead", "activeTab", "scripting", "debugger"],
+  "host_permissions": [
+    "https://go.xero.com/*"
+  ],
+  "icons": {
+    "16": "icon-16.png",
+    "48": "icon-48.png",
+    "128": "icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Fill Xero PO from clipboard",
+    "default_icon": {
+      "16": "icon-16.png",
+      "48": "icon-48.png",
+      "128": "icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://go.xero.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
